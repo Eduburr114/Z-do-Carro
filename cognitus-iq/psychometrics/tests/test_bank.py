@@ -50,3 +50,9 @@ def test_sequencia_ambigua_e_reconhecida():
 def test_24_rotacoes():
     assert len(solvers.ROT) == 24
     assert len({str(m) for m in solvers.ROT}) == 24
+
+
+def test_migracao_de_itens_corresponde_ao_banco():
+    from bank import seed_sql
+
+    assert seed_sql.SQL.read_text(encoding="utf-8") == seed_sql.build()

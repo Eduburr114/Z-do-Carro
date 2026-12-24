@@ -46,7 +46,7 @@ Cada resposta grava os parâmetros usados e a origem deles.
 
 - **θ**: média a posteriori (EAP), a priori N(0, 1), quadratura de 121 pontos em [−6, 6]. Definida mesmo com padrões só de acertos ou só de erros.
 - **Erro‑padrão**: desvio‑padrão da distribuição a posteriori. Com parâmetros provisórios ele é **condicional**: supõe os parâmetros corretos e subestima a incerteza real.
-- **Seleção**: maior informação de Fisher no θ atual, entre as famílias menos usadas (equilíbrio de conteúdo), com sorteio entre as 4 melhores (controle de exposição). O sorteio usa a semente da sessão, então toda sessão é reproduzível.
+- **Seleção**: maior informação de Fisher no θ atual, entre as famílias menos usadas (equilíbrio de conteúdo), com sorteio entre as 6 melhores (controle de exposição). O sorteio usa a semente da sessão, então toda sessão é reproduzível.
 - **Itens já vistos** em sessões anteriores da mesma pessoa são evitados.
 - **Encerramento do domínio**: erro‑padrão alvo (após um mínimo de itens), máximo de itens, tempo da seção ou banco esgotado. O motivo fica registrado.
 
