@@ -1,0 +1,1 @@
+export const THEME_SCRIPT = `(()=>{let t;try{t=localStorage.getItem('tema')}catch{}if(t==='escuro'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})()`
