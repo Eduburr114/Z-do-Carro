@@ -22,12 +22,12 @@ Medir oito habilidades cognitivas com teste adaptativo, dizendo sempre **o que o
 ```
  navegador ──► Next.js (Vercel)
                ├─ páginas (React, Tailwind, Three.js, Recharts, react-pdf)
-               ├─ /api/session, /api/session/action, /api/report
+               ├─ /api/session, /api/session/act, /api/report
                ├─ motor (src/lib/engine): TRI, seleção, parada, ajuste da pessoa, relatório
                └─ armazenamento (src/lib/store)
                     ├─ SealedStore   demonstração, sem banco
                     └─ SupabaseStore ──► Supabase: Auth + PostgreSQL (RPC)
-                                              │ exportação anonimizada (CSV)
+                                              │ exportação pseudonimizada (CSV)
                                               ▼
                               psychometrics/ (Python, NumPy, SciPy)
                               gerar e verificar itens · calibrar · confiabilidade
@@ -72,5 +72,5 @@ O SQL comentado está em `supabase/migrations/`.
 - Sessões de login em cookies `httpOnly`; a chave secreta do Supabase só existe no servidor.
 - Funções do motor (`engine_*`) executáveis apenas por `service_role`; funções do titular usam `auth.uid()`; funções de pesquisa conferem `staff_roles`.
 - Controle otimista de versão: duas abas não corrompem a mesma sessão.
-- Cabeçalhos: CSP, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`.
+- Cabeçalhos: CSP com nonce por requisição (`src/proxy.ts`), `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`.
 - Validação de toda entrada com Zod.

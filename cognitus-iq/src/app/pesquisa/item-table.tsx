@@ -20,7 +20,7 @@ export function ItemTable({ items }: { items: ItemRow[] }) {
         <label className="font-semibold">Situação<select className="field mt-1.5 font-normal" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Todas</option>{Object.entries(ITEM_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </div>
       <div className="mt-4 max-h-[36rem] overflow-auto" tabIndex={0} role="region" aria-label="Tabela de questões">
-        <table className="w-full min-w-[52rem] text-left tabular-nums">
+        <table className="w-full min-w-[52rem] text-left">
           <thead className="sticky top-0 bg-bg"><tr className="border-b border-ink">{['Questão', 'Tipo', 'Discriminação', 'Dificuldade', 'Acaso', 'Origem', 'Respostas', 'Acertos', 'Tempo mediano', 'Situação'].map((t) => <th key={t} className="py-2 pr-4 font-semibold">{t}</th>)}</tr></thead>
           <tbody>
             {rows.map((i) => (

@@ -41,7 +41,11 @@ export function FigureView({ f, className = '', label }: { f: Figure; className?
     return (
       <svg viewBox="0 0 100 100" className={className} {...a11y}>
         {f.v.map((v, i) => (
-          <rect key={i} x={4 + (i % f.n) * c} y={4 + Math.floor(i / f.n) * c} width={c} height={c} fill={fill[(['none', 'gray', 'solid'] as const)[v]]} stroke="var(--fig)" strokeWidth={1.6} />
+          // contorno separado do preenchimento: casas vizinhas da mesma cor continuam contáveis
+          <g key={i} transform={`translate(${4 + (i % f.n) * c} ${4 + Math.floor(i / f.n) * c})`}>
+            <rect width={c} height={c} fill="var(--surface)" stroke="var(--fig)" strokeWidth={1.4} />
+            {v > 0 && <rect x={2} y={2} width={c - 4} height={c - 4} fill={fill[v === 1 ? 'gray' : 'solid']} />}
+          </g>
         ))}
       </svg>
     )

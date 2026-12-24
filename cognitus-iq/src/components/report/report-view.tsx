@@ -24,7 +24,7 @@ function Global({ r }: { r: Report }) {
     const xs = Array.from({ length: 181 }, (_, i) => 55 + i / 2)
     return (
       <>
-        <p className="text-5xl font-semibold tabular-nums sm:text-6xl">QI {iq.score}</p>
+        <p className="text-5xl font-semibold sm:text-6xl">QI {iq.score}</p>
         <p className="mt-3 text-lg">Intervalo de confiança de 95%: {iq.lo} a {iq.hi}. Percentil {num(iq.percentile)} (entre {num(iq.percentileLo)} e {num(iq.percentileHi)}).</p>
         <p className="mt-1 text-muted">Comparação com {iq.normN} pessoas de {iq.ageMin} a {iq.ageMax} anos.</p>
         <UncertaintyCurve className="mt-4 w-full max-w-2xl" xs={xs} ys={xs.map((x) => Math.exp(-0.5 * ((x - iq.score) / sd) ** 2))} lo={Math.max(55, iq.lo)} hi={Math.min(145, iq.hi)} mid={iq.score} ticks={[55, 70, 85, 100, 115, 130, 145].map((x) => ({ x, text: String(x) }))} label={`QI ${iq.score}, entre ${iq.lo} e ${iq.hi}`} />
@@ -90,7 +90,7 @@ export function ReportView({ report: r, signedIn }: { report: Report; signedIn: 
         <details className="mt-3">
           <summary className="min-h-11 cursor-pointer py-2 font-semibold text-accent">Ver em tabela</summary>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabela de resultados por domínio">
-            <table className="w-full min-w-[36rem] text-left tabular-nums">
+            <table className="w-full min-w-[36rem] text-left">
               <thead><tr className="border-b border-ink">{['Domínio', normed ? 'Índice' : 'Nível', 'Intervalo de 95%', 'Questões', 'Encerrada por'].map((t) => <th key={t} className="py-2 pr-4 font-semibold">{t}</th>)}</tr></thead>
               <tbody>
                 {r.domains.map((d) => (
@@ -129,7 +129,7 @@ export function ReportView({ report: r, signedIn }: { report: Report; signedIn: 
             ['Respostas rápidas demais', `${num(r.consistency.rapidShare * 100, 0)}%`, `alerta acima de ${LIMITS.rapidShare * 100}%`],
             ['Saídas da página', String(r.consistency.blurs), `alerta acima de ${LIMITS.blurs}`],
             ['Questões anuladas', String(r.consistency.invalid), `alerta acima de ${LIMITS.invalid}`],
-          ].map(([t, v, n]) => <div key={t}><dt className="text-muted">{t}</dt><dd className="text-xl font-semibold tabular-nums">{v}</dd><dd className="text-[0.95rem] text-muted">{n}</dd></div>)}
+          ].map(([t, v, n]) => <div key={t}><dt className="text-muted">{t}</dt><dd className="text-xl font-semibold">{v}</dd><dd className="text-[0.95rem] text-muted">{n}</dd></div>)}
         </dl>
       </section>
 

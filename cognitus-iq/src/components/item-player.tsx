@@ -103,9 +103,9 @@ function Stimulus({ c }: { c: Content }) {
       return (
         <div>
           <p className={stem}>Uma folha quadrada é dobrada nas linhas tracejadas e depois furada. Como ela fica quando aberta?</p>
-          <ol className="mt-5 flex flex-wrap gap-4">
+          <ol className="mt-5 grid max-w-lg grid-cols-4 gap-3 sm:gap-4">
             {c.steps.map((f, i) => (
-              <li key={i} className="text-center text-[0.95rem] text-muted"><FigureView f={f} label={`Passo ${i + 1}`} className="size-24 sm:size-28" />{i === c.steps.length - 1 ? 'Furos' : `Dobra ${i + 1}`}</li>
+              <li key={i} className="text-center text-[0.95rem] text-muted"><FigureView f={f} label={`Passo ${i + 1}`} className="w-full" />{i === c.steps.length - 1 ? 'Furos' : `Dobra ${i + 1}`}</li>
             ))}
           </ol>
         </div>
@@ -131,8 +131,8 @@ function Stimulus({ c }: { c: Content }) {
       return (
         <div>
           <p className={stem}>Que número corresponde à figura destacada?</p>
-          <div className="mt-5 flex w-fit flex-wrap overflow-hidden rounded-lg border border-line bg-surface">
-            {c.table.map((t) => <span key={t.d} className="border-r border-line p-2 text-center last:border-0"><FigureView f={t.g} label={`Figura do número ${t.d}`} className="size-10 sm:size-12" /><b className="tabular-nums">{t.d}</b></span>)}
+          <div className="mt-5 flex max-w-xl overflow-hidden rounded-lg border border-line bg-surface">
+            {c.table.map((t) => <span key={t.d} className="min-w-0 flex-1 border-r border-line px-1 py-2 text-center last:border-0 sm:px-2"><FigureView f={t.g} label={`Figura do número ${t.d}`} className="mx-auto w-full max-w-12" /><b className="tabular-nums">{t.d}</b></span>)}
           </div>
           <span className="mt-5 inline-block rounded-lg bg-tint p-3"><FigureView f={c.probe} label="Figura destacada" className="size-16" /></span>
         </div>

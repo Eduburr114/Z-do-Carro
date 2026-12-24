@@ -20,7 +20,7 @@ function Clock({ seconds }: { seconds: number }) {
     return () => clearInterval(t)
   }, [seconds])
   if (left === 0) return <span>Última questão da seção</span>
-  return <span role="timer" className="tabular-nums" aria-label={`Tempo restante da seção: ${Math.ceil(left / 60)} minutos`}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
+  return <span role="timer" className="min-w-12 text-right" aria-label={`Tempo restante da seção: ${Math.ceil(left / 60)} minutos`}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>
 }
 
 function Countdown({ onDone }: { onDone: () => void }) {
@@ -29,7 +29,7 @@ function Countdown({ onDone }: { onDone: () => void }) {
     const t = setTimeout(() => (n > 1 ? setN(n - 1) : onDone()), 800)
     return () => clearTimeout(t)
   }, [n, onDone])
-  return <p className="grid h-64 place-items-center text-7xl font-semibold tabular-nums" role="status">{n}</p>
+  return <p className="grid h-64 place-items-center text-7xl font-semibold" role="status">{n}</p>
 }
 
 /** Pausa curta antes de cada questão rápida, para o olhar voltar ao mesmo ponto. */

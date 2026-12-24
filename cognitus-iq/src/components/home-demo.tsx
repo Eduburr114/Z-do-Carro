@@ -24,18 +24,18 @@ export function HomeDemo() {
         className="mt-2 w-full" xs={GRID.slice(FROM, TO).map(level)} ys={w.slice(FROM, TO)} lo={lo} hi={hi} mid={mid} ticks={LEVEL_NAMES.map((_, i) => ({ x: i + 1, text: String(i + 1) }))}
         label={`Curva da estimativa: nível ${num(mid)}, entre ${num(lo)} e ${num(hi)}.`}
       />
-      <p className="mt-1 min-h-[3.2em] text-lg tabular-nums" aria-live="polite">
+      <p className="mt-1 min-h-[3.2em] text-lg" aria-live="polite">
         {rs.length === 0 ? 'Antes da primeira resposta, quase tudo é possível.' : <>Depois de {rs.length} {rs.length === 1 ? 'resposta' : 'respostas'}: nível <strong>{num(mid)}</strong>, margem de {num(lo)} a {num(hi)}.</>}
+        {rs.length < MAX && <span className="block text-base text-muted">Próxima questão: nível {num(level(next))}</span>}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2.5">
         {rs.length < MAX ? (
           <>
             <button className="btn btn-main" onClick={() => add(1)}>Acertou</button>
             <button className="btn btn-soft" onClick={() => add(0)}>Errou</button>
-            <span className="text-muted">Próxima questão: nível {num(level(next))}</span>
           </>
         ) : <span>É assim que o teste decide quando parar.</span>}
-        {rs.length > 0 && <button className="btn ml-auto hover:bg-tint" onClick={() => setRs([])}>Recomeçar</button>}
+        {rs.length > 0 && <button className="btn hover:bg-tint" onClick={() => setRs([])}>Recomeçar</button>}
       </div>
     </figure>
   )

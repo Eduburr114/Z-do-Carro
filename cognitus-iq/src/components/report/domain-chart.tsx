@@ -13,7 +13,7 @@ function Tip({ active, payload }: { active?: boolean; payload?: readonly { paylo
   return (
     <div className="rounded-md border border-line bg-surface px-3 py-2 text-[0.95rem] shadow-md">
       <p className="font-semibold">{r.name}</p>
-      <p className="tabular-nums">{num(r.x)}, entre {num(r.lo)} e {num(r.hi)}</p>
+      <p>{num(r.x)}, entre {num(r.lo)} e {num(r.hi)}</p>
       <p className="text-muted">{r.items} questões válidas</p>
     </div>
   )

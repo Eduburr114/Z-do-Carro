@@ -5,16 +5,16 @@ import { FLAGS, GAPS, LEVEL_NAMES, LIMITS_TEXT, VERDICT, level, num } from './te
 
 // Fontes padrão do PDF: só caracteres do conjunto WinAnsi.
 const s = StyleSheet.create({
-  page: { padding: 48, paddingBottom: 60, fontFamily: 'Helvetica', fontSize: 10.5, lineHeight: 1.45, color: '#14222c' },
+  page: { paddingHorizontal: 48, paddingTop: 40, paddingBottom: 48, fontFamily: 'Helvetica', fontSize: 10, lineHeight: 1.4, color: '#14222c' },
   h1: { fontFamily: 'Helvetica-Bold', fontSize: 21, lineHeight: 1.2, marginBottom: 6 },
-  h2: { fontFamily: 'Helvetica-Bold', fontSize: 13, marginTop: 18, marginBottom: 5 },
+  h2: { fontFamily: 'Helvetica-Bold', fontSize: 13, marginTop: 14, marginBottom: 4 },
   big: { fontFamily: 'Helvetica-Bold', fontSize: 15, lineHeight: 1.3, marginTop: 16 },
   muted: { color: '#4c5f6b' },
   warn: { marginTop: 12, borderLeftWidth: 5, borderLeftColor: '#d99a21', backgroundColor: '#f7f1e2', padding: 10 },
-  row: { flexDirection: 'row', alignItems: 'center', height: 21 },
-  foot: { position: 'absolute', bottom: 28, left: 48, right: 48, fontSize: 8.5, color: '#4c5f6b' },
+  row: { flexDirection: 'row', alignItems: 'center', height: 19 },
+  foot: { position: 'absolute', bottom: 22, left: 48, right: 48, fontSize: 8.5, color: '#4c5f6b' },
 })
-const W = 270
+const W = 246
 
 function Doc({ r }: { r: Report }) {
   const normed = r.kind === 'normed'
@@ -46,7 +46,7 @@ function Doc({ r }: { r: Report }) {
           const f = (n: number) => (d.index ? String(n) : num(n))
           return (
             <View key={d.domain} style={s.row} wrap={false}>
-              <Text style={{ width: 138 }}>{DOMAIN_INFO[d.domain].name}</Text>
+              <Text style={{ width: 162 }}>{DOMAIN_INFO[d.domain].name}</Text>
               <Svg width={W} height={16} viewBox={`0 0 ${W} 16`}>
                 <Line x1={6} y1={8} x2={W - 6} y2={8} stroke="#cfdadf" strokeWidth={1} />
                 <Line x1={px(lo)} y1={8} x2={px(hi)} y2={8} stroke="#d99a21" strokeWidth={3} />
@@ -69,7 +69,7 @@ function Doc({ r }: { r: Report }) {
         </View>
         {r.gaps.length > 0 && <View wrap={false}><Text style={s.h2}>Por que não há QI neste relatório</Text>{r.gaps.map((g) => <Text key={g}>• {GAPS[g]}</Text>)}</View>}
         <View wrap={false}><Text style={s.h2}>Limites desta avaliação</Text>{(normed ? LIMITS_TEXT.slice(2) : LIMITS_TEXT).map((t) => <Text key={t}>• {t}</Text>)}</View>
-        <Text style={s.foot} fixed render={({ pageNumber, totalPages }) => `Cognitus IQ${normed ? '' : ', resultado experimental não validado'}. Banco ${r.bankVersion}. Página ${pageNumber} de ${totalPages}.`} />
+        <Text style={s.foot} fixed>Cognitus IQ{normed ? '' : ', resultado experimental não validado'}. Banco de questões {r.bankVersion}.</Text>
       </Page>
     </Document>
   )

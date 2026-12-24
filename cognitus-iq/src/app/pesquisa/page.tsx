@@ -19,7 +19,7 @@ export default async function Page() {
   if (!me.role) notFound()
   const o = await rpc<Overview>(await userClient(), 'research_overview')
   const admin = me.role === 'admin'
-  const enough = o.items.filter((i) => i.n >= 200).length
+  const enough = o.items.filter((i) => i.n >= (i.model === '3PL' ? 500 : 200)).length
   const h2 = 'text-2xl'
   return (
     <>
@@ -30,7 +30,7 @@ export default async function Page() {
           <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-5 md:grid-cols-4">
             {([['Avaliações concluídas', o.completed], ['Não concluídas', o.abandoned], ['Participantes na pesquisa', o.consenting], ['Respostas para pesquisa', o.responses]] as const).map(([k, v]) => <div key={k}><dt className="text-muted">{k}</dt><dd className="text-3xl font-semibold tabular-nums">{v.toLocaleString('pt-BR')}</dd></div>)}
           </dl>
-          <p className="mt-5 max-w-2xl">{enough} de {o.items.length} questões têm ao menos 200 respostas, o mínimo para um parâmetro calibrado.</p>
+          <p className="mt-5 max-w-2xl">{enough} de {o.items.length} questões têm respostas suficientes para calibrar: 200 nas abertas e 500 nas de escolha.</p>
         </header>
 
         <section>
